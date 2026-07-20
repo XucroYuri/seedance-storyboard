@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seedance 分镜与视频提示词"
+  short_description: "生成简洁分镜板与可直接交接视频模型的连续镜头提示词"
+  default_prompt: "请使用 $seedance-storyboard 为这个场景生成分镜提示词和视频模型交接提示词。"
