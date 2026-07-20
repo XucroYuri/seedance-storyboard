@@ -17,15 +17,15 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 ## 默认设置
 
-- 输出语言：默认为英语，除非用户要求使用其他语言。
+- 输出语言：默认为简体中文。仅当用户明确要求其他语言时才切换；分镜表提示词、视频提示词、标题、字段值、镜头说明、动作节拍、音频说明和最终回复均遵循这一规则。
 
-- 网格：默认为 `AUTO`，除非用户指定分镜格数或网格布局。
+- 网格：默认为“自动”，除非用户指定分镜格数或网格布局。
 
 - 分镜格数：只选择该场景实际需要的格数。
 
 - 视觉风格：干净的单色粗草图分镜稿，低细节，浅灰色草图线条，分镜格画面内不使用任何颜色。
 
-- 文件输出：将两份提示词都保存在 `storyboard/<short_slug>/` 内：`prompt_storyboard.txt` 和 `prompt_video.txt`。
+- 文件输出：将两份提示词都保存在 `storyboard/<项目短名>/` 内：`prompt_storyboard.txt` 和 `prompt_video.txt`。
 
 - 视频提示词长度：`prompt_video.txt` 必须少于 3000 个字符。
 
@@ -43,17 +43,17 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 5. 根据故事复杂度选择分镜格数和网格布局。尽量精简。
 
-6. 构建清晰的镜头序列弧线：主镜头（master shot）、即时的视觉钩子、清晰可读的因果关系、逐步增强的戏剧强度、情感转折、动态结尾。
+6. 构建清晰的镜头序列弧线：主镜头、即时的视觉钩子、清晰可读的因果关系、逐步增强的戏剧强度、情感转折、动态结尾。
 
 7. 仅定义必需的角色。
 
-8. 在 `DIRECTOR STRIP` 中编写精简的分镜流程信息，不要在 `SEQUENCE` 下编写详细的编号分镜格描述。
+8. 在`导演条带`中编写精简的分镜流程信息，不要在`镜头序列`下编写详细的编号分镜格描述。
 
 9. 验证分镜稿的纯净性：分镜格画面只得包含视觉调度；不得包含标签、箭头、说明文字、叠加层、为说明动作而重复的人物身体，或令人困惑的元文本。
 
-10. 创建一份少于 3000 个字符的独立视频提示词，遵循 `storydance` 视频提示词结构：分镜稿蓝图、不渲染分镜表、逐格节拍、无时间戳、无 `FORMAT` / `SUBJECTS` / `MOOD` 行，并包含 `VISUAL STYLE`、`EMOTIONAL GUIDANCE` 和明确的 `AUDIO`。
+10. 创建一份少于 3000 个字符的独立视频提示词，遵循 `storydance` 视频提示词结构：分镜稿蓝图、不渲染分镜表、逐格节拍、无时间戳、无`格式`/`主体`/`氛围`独立行，并包含`视觉风格`、`情感引导`和明确的`音频`。
 
-11. 将分镜表提示词和视频提示词分别保存为 `storyboard/<short_slug>/` 内的独立 `.txt` 文件。
+11. 将分镜表提示词和视频提示词分别保存为 `storyboard/<项目短名>/` 内的独立 `.txt` 文件。
 
 12. 仅返回已保存的路径和一句简短确认。除非用户要求，否则不得将完整提示词粘贴到对话中。
 
@@ -73,7 +73,7 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 4. 当空间、方向、追逐、门、车辆、战斗或多角色关系很重要时，添加一格交代地理关系的主镜头。
 
-5. 选择一种摄影机语法：发展式主镜头（developing master）、悬念揭示、动作追逐、情感近景递进、蒙太奇、平行动作、超现实转换或简单的常规分镜覆盖（coverage）。
+5. 选择一种摄影机语法：发展式主镜头、悬念揭示、动作追逐、情感近景递进、蒙太奇、平行动作、超现实转换或简单的常规分镜覆盖。
 
 6. 为每个节拍选择景别、摄影机运动和镜头标签。确保其在物理逻辑和情感上保持连贯。
 
@@ -83,15 +83,15 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 9. 分镜格内部只能使用单色粗草图。将编号、镜头标签、注释、节奏和技术用语放在分镜格画面区域之外。
 
-10. 使用下文“视频模型交接（Video Model Handoff）”一节中的规则编写视频交接提示。
+10. 使用下文“视频模型交接”一节中的规则编写视频交接提示。
 
 ### 提示词精简原则
 
-- 直接使用并信任常见术语，如 wide shot、close-up、35mm、85mm、handheld、dolly、rack focus、cut on action 和 anamorphic。
+- 直接使用并信任常见术语，如全景、特写、35mm、85mm、手持、轨道移动、焦点转移、动作衔接剪辑和变形宽银幕镜头。
 
 - 仅在容易发生偏移的地方写得具体：角色身份、场景布局、屏幕方位、道具状态、效果形态、摄影机连续性和分镜格纯净性。
 
-- 在导演条带（director strip）中使用简短的命令式短语。避免使用堆叠段落的分镜格描述。
+- 在导演条带中使用简短的命令式短语。避免使用堆叠段落的分镜格描述。
 
 - 优先使用一个明确有力的美术方向，而不是堆叠多个风格标签。
 
@@ -99,7 +99,7 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 - 根据叙事功能选择景别：空间关系、动作可读性、反应、细节、揭示、威胁、亲密感或规模感。
 
-- 使用精简的镜头标签：`24mm wide`、`35mm`、`50mm`、`85mm portrait`、`telephoto`、`macro insert`、`anamorphic`。
+- 使用精简的镜头标签：`24mm 广角`、`35mm`、`50mm`、`85mm 人像`、`长焦`、`微距插入`、`变形宽银幕`。
 
 - 如果精确焦距不重要，使用自然的镜头标签，不要进行技术说教。
 
@@ -107,11 +107,11 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 - 避免互相矛盾的摄影机描述：在同镜头运动中随意从广角切换到长焦、推进后紧接着无动机地拉远，或者当意图是展示同一布局的更广视野时却新增一个定场镜头。
 
-- 实用短语：`wide geography hold`、`low wide master`、`slow push-in`、`side track`、`handheld drift`、`locked-off symmetry`、`overhead tactical view`、`POV reveal`、`insert detail`、`reaction close-up`、`orbit hold`、`continuous pullback`、`final wide hold`。
+- 实用短语：`广角空间定镜`、`低机位广角主镜头`、`缓慢推进`、`侧向跟移`、`手持漂移`、`固定机位对称构图`、`俯拍战术视角`、`主观视角揭示`、`细节插入`、`反应特写`、`环绕定镜`、`连续拉远`、`最终广角定镜`。
 
 ### 剪辑与节奏
 
-- 对于常规分镜覆盖，根据节奏选择剪接方式：hard cut、cut on action、insert、reaction cut、match cut、smash cut、jump cut、cross-cutting、object pass 或 whip pan。
+- 对于常规分镜覆盖，根据节奏选择剪接方式：硬切、动作衔接剪辑、插入镜头、反应剪辑、匹配剪辑、骤切、跳切、交叉剪辑、物体传递转场或甩镜转场。
 
 - 对于连续分镜稿，不要描述剪接。应描述一条摄影机的物理运动路径，以及该运动的各个采样阶段。
 
@@ -119,15 +119,15 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 - 节奏应当有变化。避免每个分镜格都呈现相同的速度感。
 
-- 速度值：`hold`、`slow reveal`、`build`、`burst`、`impact`、`pause`、`recover`、`final hit`。
+- 速度值：`停顿`、`缓慢揭示`、`蓄势`、`爆发`、`冲击`、`暂停`、`恢复`、`终击`。
 
-- 节拍块值：`short block`、`medium block`、`long block`。
+- 节拍块值：`短节拍块`、`中节拍块`、`长节拍块`。
 
-- 节拍感值：`clean beat`、`match beat`、`smash beat`、`held beat`、`whip beat`。
+- 节拍感值：`清晰节拍`、`匹配节拍`、`骤切节拍`、`延持节拍`、`甩镜节拍`。
 
-- 强度递进等级：`L1 calm`、`L2 tension`、`L3 rise`、`L4 surge`、`L5 peak`。
+- 强度递进等级：`L1 平静`、`L2 紧张`、`L3 上升`、`L4 涌动`、`L5 峰值`。
 
-- 强度递进曲线：`flat`、`rise`、`spike`、`drop`、`release`、`unresolved`。
+- 强度递进曲线：`平稳`、`上升`、`骤升`、`回落`、`释放`、`悬而未决`。
 
 ### 动作写作
 
@@ -135,15 +135,15 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 使用以下精简公式：
 
-`trigger + movement + reaction + gesture + spatial relation + visible result`
+`触发 + 动作 + 反应 + 姿态 + 空间关系 + 可见结果`
 
 示例：
 
-- `As the door cracks open, C1 stops short beside the bed, hand tightening on the blanket, forcing the frame toward the dark hallway.`
+- `门刚推开一条缝，C1 在床边猛然停住，抓紧毯子的手把画面注意力引向黑暗走廊。`
 
-- `C2 crosses from background left toward the table, head turning toward the sound, blocking C1's exit path.`
+- `C2 从背景左侧走向桌边，循声转头，同时挡住 C1 的退路。`
 
-- `The object slips from C1's hand, hits the floor, and redirects every eye-line to the lower foreground.`
+- `物体从 C1 手中滑落并砸在地面，将所有人的视线引向前景下方。`
 
 规则：
 
@@ -195,9 +195,9 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 - 分镜格内部必须保持单色：浅灰色粗草图、简化的形体、清晰可读的姿势，无彩色填充、无渲染灯光、无密集纹理。
 
-- 颜色和成片视频风格只可用于项目卡的点缀、分镜格顶栏的点缀、导演条带中的条形/标记块、可选风格关键帧、`STYLE LOCKS` 以及独立视频提示词。
+- 颜色和成片视频风格只可用于项目卡的点缀、分镜格顶栏的点缀、导演条带中的条形/标记块、可选风格关键帧、`风格锁定`以及独立视频提示词。
 
-- 视觉风格公式：`medium/look + lighting behavior + palette/grade + texture/finish + shadow language + effect style + environment style + motion quality`。
+- 视觉风格公式：`媒介与观感 + 灯光表现 + 色板与调色 + 纹理与质感 + 阴影语言 + 效果风格 + 环境风格 + 运动质感`。
 
 - 视觉风格必须精简且完整。如果用户指定了某种知名风格，将其转译为描述性、中性的语言。不要在风格描述中夹带身份细节。
 
@@ -205,7 +205,7 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 分镜格画面区域只可包含场景绘制内容：角色、环境、道具、姿势、以简单单色形状呈现的效果、取景和构图。
 
-分镜格画面区域不得包含文字、箭头、说明文字、对话气泡、字幕、标签、图示、UI、摄影机支架、时序标记、运动箭头、技术叠加层、重复身体、幽灵姿势、彩色灯光、彩色效果，或已完成的概念艺术渲染。
+分镜格画面区域不得包含文字、箭头、说明文字、对话气泡、字幕、标签、图示、用户界面、摄影机支架、时序标记、运动箭头、技术叠加层、重复身体、幽灵姿势、彩色灯光、彩色效果，或已完成的概念艺术渲染。
 
 所有元数据都应放在项目卡、连续性顶栏、分镜格顶栏、导演条带、镜头序列行或视频交接提示中。
 
@@ -265,11 +265,11 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 - 保持每个角色的 ID、轮廓、服装、关键道具和屏幕方位一致。
 
-- 在 `IDENTITY CONSISTENCY` 中只说明一次身份，然后在各镜头中使用 ID。
+- 在`身份一致性`中只说明一次身份，然后在各镜头中使用 ID。
 
 - 只有在有助于清晰表达时，每格规划中才应包含角色 ID。
 
-- 如果提示词使用独立角色设定表，写入：`identity reference controls face, body, wardrobe, proportions; storyboard controls staging only`。
+- 如果提示词使用独立角色设定表，写入：`身份参考控制面容、身体、服装和比例；分镜稿只控制调度。`
 
 - 不得让风格注释变成角色参考。
 
@@ -279,7 +279,7 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 - 分镜格内部只包含场景绘图：角色姿势、取景、环境、道具、效果和构图。
 
-- 分镜格画面内不得出现文字、箭头、标签、说明文字、对话气泡、字幕、图标、图示、时序标记、摄影机支架、UI 或技术叠加层。
+- 分镜格画面内不得出现文字、箭头、标签、说明文字、对话气泡、字幕、图标、图示、时序标记、摄影机支架、用户界面或技术叠加层。
 
 - 技术注释只能放在画面区域之外的分镜格顶栏或导演条带中。
 
@@ -291,7 +291,7 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 在复杂动作之前先锚定空间关系。
 
-- 任何包含多角色、追逐、战斗、车辆运动、门口、房间转换或屏幕方向变化的镜头序列，都必须将主镜头放在 Panel 01 或 Panel 02。
+- 任何包含多角色、追逐、战斗、车辆运动、门口、房间转换或屏幕方向变化的镜头序列，都必须将主镜头放在分镜格 01 或分镜格 02。
 
 - 主镜头必须展示完整可调度空间：角色位置、入口/出口、主要道具、危险因素、前景/中景/背景和屏幕方向。
 
@@ -309,33 +309,33 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 - 如果画面尺度由近变远或由远变近，必须将其解释为摄影机物理距离、摇臂/小摇臂运动、轨道运动、环绕半径，或有动机的拉远/推近，而不是无法解释的镜头跳变。
 
-- 避免摄影机矛盾，例如 `push then pull -> emotional push -> pullback`、在没有物理路径的情况下使用 `wide -> medium -> wide`，或在未说明变焦逻辑的情况下改变相邻分镜格的焦距。
+- 避免摄影机矛盾，例如`先推后拉 -> 情绪推进 -> 拉远`、在没有物理路径的情况下使用`广角 -> 中景 -> 广角`，或在未说明变焦逻辑的情况下改变相邻分镜格的焦距。
 
 - 对于恶梦、梦境、回忆或现实转变中的连续镜头，环境可以围绕摄影机发生转化，但摄影机路径必须始终清晰可读。
 
 - 如果摄影机已到达最近点，则不得紧接着再添加第二次推进，除非这是沿同一轴线进行的刻意持续推进。
 
-- 如果最终节拍需要完整揭示，优先采用：`approach/orbit -> closest point -> hold closest distance for reaction -> continuous pullback -> final wide hold`。
+- 如果最终节拍需要完整揭示，优先采用：`接近或环绕 -> 最近点 -> 保持最近距离捕捉反应 -> 连续拉远 -> 最终广角定镜`。
 
-- 在 `CAMERA + LENS PLAN` 中，使用 `same-lens`、`closest point`、`hold distance`、`begin pullback`、`keep pulling wider` 和 `settle into final wide hold` 等连续性措辞。
+- 在`摄影机与镜头规划`中，使用`同一镜头`、`最近点`、`保持距离`、`开始拉远`、`继续拉至更广`和`稳定为最终广角定镜`等连续性措辞。
 
-- 当这样做可防止视频模型擅自创造剪切时，必须在 `[SEQUENCE]` 和视频提示词中明确写出 `one virtual lens` 或 `same-lens continuous move`。
+- 当这样做可防止视频模型擅自创造剪切时，必须在`[镜头序列]`和视频提示词中明确写出`一枚虚拟镜头`或`同镜头连续运动`。
 
 ## 空间连续性锁定
 
-仅当场景在多个分镜格中回到、揭示、稳定于或在同一地点内拉远时，才使用 `SPATIAL CONTINUITY LOCK`。连续镜头、最终揭示、房间转换、车辆内部、桌边场景、追逐空间关系，以及任何可能让模型重新设计场景的分镜格对，都必须使用此部分。对于固定场景几何关系不重要的简单分镜稿，应省略它。
+仅当场景在多个分镜格中回到、揭示、稳定于或在同一地点内拉远时，才使用`空间连续性锁定`。连续镜头、最终揭示、房间转换、车辆内部、桌边场景、追逐空间关系，以及任何可能让模型重新设计场景的分镜格对，都必须使用此部分。对于固定场景几何关系不重要的简单分镜稿，应省略它。
 
-- 明确列出共用同一布局的具体分镜格，例如 `P08, P09, and P10`。
+- 明确列出共用同一布局的具体分镜格，例如`P08、P09 和 P10`。
 
 - 说明后续分镜格是使用同一摄影机轴线、进一步拉远、推近、侧向跟移还是保持机位，而不是新镜头。
 
 - 锁定可见锚点：主要道具、角色位置、屏幕方位、门、窗户、窗帘、家具轮廓、墙面接缝、光线方向、损伤痕迹、车辆、入口/出口、地平线和前景/中景/背景关系。
 
-- 当最终广角画面或最终揭示可能被误解为重新设计的场景时，使用 `P10 is not a new establishing shot` 这样的措辞。
+- 当最终广角画面或最终揭示可能被误解为重新设计的场景时，使用`P10 不是新的定场镜头`这样的措辞。
 
 - 说明被锁定的分镜格之间唯一允许的变化：摄影机距离、角色姿势、视线、物体运动、灯光状态或效果状态。
 
-- 当连续性容易受损时，必须在 `STATE TRACK`、`CAMERA + LENS PLAN`、`[SEQUENCE]` 和视频提示词中重复相同的锚点逻辑。
+- 当连续性容易受损时，必须在`状态轨道`、`摄影机与镜头规划`、`[镜头序列]`和视频提示词中重复相同的锚点逻辑。
 
 - 如果不存在固定的场景几何关系，则写一条简短锁定说明哪种连续性仍然重要，例如下落方向、屏幕方向、车辆朝向、角色方位或效果起源。
 
@@ -343,11 +343,11 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 让感受可见且逐步推进。
 
-- 在输出中添加一个精简的 `EMOTIONAL ARC` 部分。
+- 在输出中添加一个精简的`情感弧线`部分。
 
 - 通过姿态、距离、视线、手部紧张度、调度、速度和取景表达情感。
 
-- 使用简单的递进关系，例如 `calm -> alarm -> decision -> impact -> unresolved dread`。
+- 使用简单的递进关系，例如`平静 -> 警觉 -> 决断 -> 冲击 -> 未消解的恐惧`。
 
 - 每个分镜格节拍都应推进动作、情感或空间关系之一。删除未推进任何一项的节拍。
 
@@ -355,45 +355,45 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 使用图像模型能快速解析的精简分镜表结构：
 
-- 顶部：`PROJECT CARD`，包含标题、氛围/类型/能量、优先级和微型简报。
+- 顶部：`项目卡`，包含标题、氛围/类型/能量、优先级和微型简报。
 
-- 可选顶部条带：当参考或多部分连续性很重要时，使用 `CONTINUITY HEADER`。
+- 可选顶部条带：当参考或多部分连续性很重要时，使用`连续性顶栏`。
 
 - 中部：仅包含视觉调度的干净分镜格。
 
 - 底部：与分镜格列对齐的精简导演条带。
 
-在视觉上将项目卡、分镜格和导演条带分隔开。使用米白色纸张、石墨灰边框、均匀的栏间距和精简顶栏；仅在分镜格画面之外使用一至两种克制的点缀色。避免表格、光泽感 UI、渐变、贴纸、杂乱元素、装饰性图标和冗长正文。
+在视觉上将项目卡、分镜格和导演条带分隔开。使用米白色纸张、石墨灰边框、均匀的栏间距和精简顶栏；仅在分镜格画面之外使用一至两种克制的点缀色。避免表格、光泽感用户界面、渐变、贴纸、杂乱元素、装饰性图标和冗长正文。
 
-每个分镜格必须在画面区域之外设有一条小型顶栏。将分镜格编号、节拍名称和摄影镜头标签放在该外部顶栏中，绝不得放在绘图内。顶栏格式为 `P01 / [lens] / [beat]`，例如 `P01 / 24mm wide / Alley master`。
+每个分镜格必须在画面区域之外设有一条小型顶栏。将分镜格编号、节拍名称和摄影镜头标签放在该外部顶栏中，绝不得放在绘图内。顶栏格式为`P01 / [镜头] / [节拍]`，例如`P01 / 24mm 广角 / 巷道主镜头`。
 
 ## 精简提示词部分
 
 只使用以下部分；除非用户明确要求，否则不得添加额外的解释性部分。
 
-- `PROJECT CARD`：标题组合排版、元信息行、优先级行、微型简报。
+- `项目卡`：标题组合排版、元信息行、优先级行、微型简报。
 
-- `CONTINUITY HEADER`：镜头序列 ID 和参考优先级。
+- `连续性顶栏`：镜头序列 ID 和参考优先级。
 
-- `SCENE PACKET`：前提、地点、起始/结束状态、动作链、道具/效果、必须清晰呈现的核心视觉构思。
+- `场景资料包`：前提、地点、起始/结束状态、动作链、道具/效果、必须清晰呈现的核心视觉构思。
 
-- `CHARACTER SANITIZATION`：已净化的角色 ID 和可见身份锚点。
+- `角色净化`：已净化的角色 ID 和可见身份锚点。
 
-- `IDENTITY CONSISTENCY`：身份参考优先级和一致性规则。
+- `身份一致性`：身份参考优先级和一致性规则。
 
-- `STORYBOARD PURITY`：分镜格画面限制和纯视觉清晰度。
+- `分镜稿纯净性`：分镜格画面限制和纯视觉清晰度。
 
-- `MASTER SHOT RULE`：空间关系锚定要求。
+- `主镜头规则`：空间关系锚定要求。
 
-- `EMOTIONAL ARC`：可见的情感递进。
+- `情感弧线`：可见的情感递进。
 
-- `STYLE LOCKS`：精简的风格、效果和环境连续性。
+- `风格锁定`：精简的风格、效果和环境连续性。
 
-- `SPATIAL CONTINUITY LOCK`：当固定布局的连续性很重要时，用于精确规定分镜格之间的场景空间关系、摄影机轴线、锚点物件和允许变化的可选规则。
+- `空间连续性锁定`：当固定布局的连续性很重要时，用于精确规定分镜格之间的场景空间关系、摄影机轴线、锚点物件和允许变化的可选规则。
 
-- `DIRECTOR STRIP`：精简的视觉动态分镜轨道，加上分镜格顶栏、摄影机/镜头、节奏、强度递进、状态和风格规划。
+- `导演条带`：精简的视觉动态分镜轨道，加上分镜格顶栏、摄影机/镜头、节奏、强度递进、状态和风格规划。
 
-- `SEQUENCE`：仅包含网格和分镜稿整体结构；不得包含编号分镜格描述。
+- `镜头序列`：仅包含网格和分镜稿整体结构；不得包含编号分镜格描述。
 
 ## 视觉风格
 
@@ -403,113 +403,113 @@ description: "根据场景构思或剧本生成简洁干净的草图式分镜稿
 
 ## 导演条带
 
-导演条带应呈现为精简的视觉动态分镜轨道板，而不是堆叠段落的文本区域或装饰性 UI。
+导演条带应呈现为精简的视觉动态分镜轨道板，而不是堆叠段落的文本区域或装饰性用户界面。
 
 使用七条带标签的水平轨道：
 
-- `BEAT LINE`：简短的故事与动作节拍标签
+- `节拍线`：简短的故事与动作节拍标签
 
-- `CAMERA PATH`：摄影机术语，例如 wide hold、push-in、side track、orbit、overhead、whip pan、crash-in、locked-off、pullback、tilt-up、tilt-down、handheld drift、slow reveal
+- `摄影机路径`：摄影机术语，例如广角定镜、推进、侧向跟移、环绕、俯拍、甩镜、快速冲近、固定机位、拉远、上摇、下摇、手持漂移、缓慢揭示
 
-- `ACTION PATH`：角色、物体和环境运动标签
+- `动作路径`：角色、物体和环境运动标签
 
-- `RHYTHM TRACK`：严格使用 `RHY P##: tempo / block / beat-feel` 标签；绝不得使用秒数或时间戳时长
+- `节奏轨道`：严格使用`节奏 P##: 速度 / 节拍块 / 节拍感`标签；绝不得使用秒数或时间戳时长
 
-- `ESCALATION MAP`：严格使用 `ESC P##: L# / curve` 标签，并搭配 `L1-L5` 强度条
+- `强度递进图`：严格使用`强度 P##: L# / 曲线`标签，并搭配 `L1-L5` 强度条
 
-- `STATE TRACK`：用于道具、效果、屏幕方向、结束姿势、进入/退出方位、门、车辆、损伤、灯光状态或转化状态的精简连续性标记
+- `状态轨道`：用于道具、效果、屏幕方向、结束姿势、进入/退出方位、门、车辆、损伤、灯光状态或转化状态的精简连续性标记
 
-- `STYLE TRACK`：非常简短且明确的风格标记，例如 warm painterly glow、cyan-magenta palette、soft cel shadow、thick paint trail、grainy brush texture
+- `风格轨道`：非常简短且明确的风格标记，例如温暖绘画光晕、青品红色板、柔和赛璐璐阴影、浓厚颜料拖尾、颗粒笔触纹理
 
 使用精简的分镜格编号标记块、细时间线、由一至三个单词组成的简短制作标签、精简分隔符、节奏块和小型强度条。按分镜格编号对齐标签。每个分镜格列应当像一个精简的视觉单元格，而不是一个句子。
 
-在 `DIRECTOR STRIP` 中包含以下精简规划行，使 `[SEQUENCE]` 能保持最简：
+在`导演条带`中包含以下精简规划行，使`[镜头序列]`能保持最简：
 
-- `PANEL HEADERS`：`P01 / [lens] / [beat] -> P02 / [lens] / [beat] -> ...`
+- `分镜格顶栏`：`P01 / [镜头] / [节拍] -> P02 / [镜头] / [节拍] -> ...`
 
-- `CAMERA + LENS PLAN`：`P01 [camera+lens] -> P02 [camera+lens] -> ...`
+- `摄影机与镜头规划`：`P01 [摄影机+镜头] -> P02 [摄影机+镜头] -> ...`
 
-- `ACTION PATH`：`P01 [action] -> P02 [action] -> ...`
+- `动作路径`：`P01 [动作] -> P02 [动作] -> ...`
 
-- `RHYTHM TRACK`：`P01 [RHY value] -> P02 [RHY value] -> ...`
+- `节奏轨道`：`P01 [节奏值] -> P02 [节奏值] -> ...`
 
-- `ESCALATION MAP`：`P01 [ESC value] -> P02 [ESC value] -> ...`
+- `强度递进图`：`P01 [强度值] -> P02 [强度值] -> ...`
 
-- `STATE TRACK`：`P01 [state] -> P02 [state] -> ...`
+- `状态轨道`：`P01 [状态] -> P02 [状态] -> ...`
 
-- `STYLE TRACK`：`P01 [style token] -> P02 [style token] -> ...`
+- `风格轨道`：`P01 [风格标记] -> P02 [风格标记] -> ...`
 
-对于连续镜头，`CAMERA + LENS PLAN` 必须读起来像一条不间断的路径。默认重复使用同一枚虚拟镜头，并确保每个摄影机短语在因果上承接上一个短语。如果规划中包含推进、拉远、环绕、摇臂或镜头切换，检查下一格是否能在不剪切的情况下以物理上可行的方式发生。
+对于连续镜头，`摄影机与镜头规划`必须读起来像一条不间断的路径。默认重复使用同一枚虚拟镜头，并确保每个摄影机短语在因果上承接上一个短语。如果规划中包含推进、拉远、环绕、摇臂或镜头切换，检查下一格是否能在不剪切的情况下以物理上可行的方式发生。
 
-对 `RHYTHM TRACK` 和 `ESCALATION MAP` 使用严格值，以确保条带可读：
+对`节奏轨道`和`强度递进图`使用严格值，以确保条带可读：
 
-- 每个分镜格的 `RHYTHM TRACK` 格式：`RHY P##: [tempo] / [block] / [beat-feel]`
+- 每个分镜格的`节奏轨道`格式：`节奏 P##: [速度] / [节拍块] / [节拍感]`
 
-- `tempo` 允许值：`hold`、`slow reveal`、`build`、`burst`、`impact`、`pause`、`recover`、`final hit`
+- `速度`允许值：`停顿`、`缓慢揭示`、`蓄势`、`爆发`、`冲击`、`暂停`、`恢复`、`终击`
 
-- `block` 允许值：`short block`、`medium block`、`long block`
+- `节拍块`允许值：`短节拍块`、`中节拍块`、`长节拍块`
 
-- `beat-feel` 允许值：`clean beat`、`match beat`、`smash beat`、`held beat`、`whip beat`
+- `节拍感`允许值：`清晰节拍`、`匹配节拍`、`骤切节拍`、`延持节拍`、`甩镜节拍`
 
-- 每个分镜格的 `ESCALATION MAP` 格式：`ESC P##: L# / [curve]`
+- 每个分镜格的`强度递进图`格式：`强度 P##: L# / [曲线]`
 
-- `L#` 是从 `L1` 到 `L5` 的强度级别：`L1 calm`、`L2 tension`、`L3 rise`、`L4 surge`、`L5 peak`
+- `L#` 是从 `L1` 到 `L5` 的强度级别：`L1 平静`、`L2 紧张`、`L3 上升`、`L4 涌动`、`L5 峰值`
 
-- `curve` 允许值：`flat`、`rise`、`spike`、`drop`、`release`、`unresolved`
+- `曲线`允许值：`平稳`、`上升`、`骤升`、`回落`、`释放`、`悬而未决`
 
-- 正确示例：`RHY P03: burst / short block / smash beat`、`ESC P03: L4 surge / spike`
+- 正确示例：`节奏 P03: 爆发 / 短节拍块 / 骤切节拍`、`强度 P03: L4 涌动 / 骤升`
 
-- 错误示例：`fast scary moment`、`more intense`、`high energy`、`dramatic rhythm`
+- 错误示例：`快速恐怖时刻`、`更强烈`、`高能量`、`戏剧性节奏`
 
-优先使用图形编码，不要堆积文本：节奏使用节拍块长度，强度递进使用 `L1-L5` 条形高度，摄影机使用简短术语，动作使用一个强有力的动词短语，状态使用连续性标记，风格连续性使用 warm glow、cyan-magenta palette 或 soft cel shadow 等短小而明确的标记。
+优先使用图形编码，不要堆积文本：节奏使用节拍块长度，强度递进使用 `L1-L5` 条形高度，摄影机使用简短术语，动作使用一个强有力的动词短语，状态使用连续性标记，风格连续性使用温暖光晕、青品红色板或柔和赛璐璐阴影等短小而明确的标记。
 
 不得包含颜色图例、图标、表情符号、抽象标记、大箭头或装饰性图形。条带应通过对齐、节奏、单元格间距、条形比例和精简标签，以视觉方式传达流程。
 
 ## 镜头序列编写
 
-- 不得包含独立的 `[SEQUENCE FORMAT]` 部分。
+- 不得包含独立的`[镜头序列格式]`部分。
 
-- 在 `[SEQUENCE]` 下只写一行 `Grid:`。
+- 在`[镜头序列]`下只写一行`网格：`。
 
-- 不得在 `[SEQUENCE]` 下编写带编号的分镜格描述。
+- 不得在`[镜头序列]`下编写带编号的分镜格描述。
 
-- 不得在 `[SEQUENCE]` 下包含 `Panel header:`、`Panel:`、`Camera:`、`Action:`、`Emotion:`、`Continuity:`、`Rhythm track:`、`Escalation map:` 或 `Strip cell:` 行。
+- 不得在`[镜头序列]`下包含`分镜格顶栏：`、`分镜格：`、`摄影机：`、`动作：`、`情感：`、`连续性：`、`节奏轨道：`、`强度递进图：`或`条带单元格：`行。
 
-- 将任何必需的分镜格顺序、镜头、动作、节奏、强度递进、状态或风格细节，放在 `[SEQUENCE]` 上方精简的 `DIRECTOR STRIP` 规划行中。
+- 将任何必需的分镜格顺序、镜头、动作、节奏、强度递进、状态或风格细节，放在`[镜头序列]`上方精简的`导演条带`规划行中。
 
 - 在编写精简条带规划之前，应从精简指导中选择摄影机术语、动作措辞、节奏、剪接、强度递进、状态连续性和视觉质量语言。
 
 ## 视频模型交接
 
-在 `[SEQUENCE]` 之后添加一段纯文本交接内容。它不属于分镜稿图像，绝不得绘制在分镜表上。
+在`[镜头序列]`之后添加一段纯文本交接内容。它不属于分镜稿图像，绝不得绘制在分镜表上。
 
 目的：当生成的分镜稿图像随后发送给视频模型时，这段交接内容将成为 `storydance` 的源提示词。它应告知视频模型如何读取分镜稿图像、忽略分镜表版式、使用角色参考、应用最终视觉风格，并将各分镜格作为连续的电影化节拍来遵循。
 
-硬性限制：完整的 `prompt_video.txt` 必须少于 3000 个字符。保存前必须压缩。保留蓝图段落、一个角色参考句、`ENVIRONMENT`、`EMOTIONAL GUIDANCE`、`VISUAL STYLE`、`AUDIO`，以及每个分镜格对应的一个 `P##:` 节拍。优先删除重复的形容词、重复的连续性警告、非必要的氛围/音频细节和冗长的分镜格描述。对于较长的分镜稿，每个分镜格节拍只使用一个精简句子。
+硬性限制：完整的 `prompt_video.txt` 必须少于 3000 个字符。保存前必须压缩。保留蓝图段落、一个角色参考句、`环境`、`情感引导`、`视觉风格`、`音频`，以及每个分镜格对应的一个 `P##:` 节拍。优先删除重复的形容词、重复的连续性警告、非必要的氛围/音频细节和冗长的分镜格描述。对于较长的分镜稿，每个分镜格节拍只使用一个精简句子。
 
 使用以下结构：
 
-- 视频提示词必须以下述精确段落开头：`Use
+- 视频提示词必须以下述精确段落开头：`使用
 
 [@image1](https://x.com/@image1)
 
-as the authoritative director-approved storyboard blueprint for the sequence. Treat every storyboard panel as a consecutive shot within a single cinematic sequence. Follow panel order exactly and do not invent alternative coverage. Do not render the storyboard sheet itself. Preserve camera placement, framing, lens intent, shot scale, character staging, screen direction, environmental geography, prop placement, action choreography, continuity and emotional escalation shown by the storyboard. The storyboard is the primary source of truth for visual storytelling. Recreate the filmed sequence implied by the panels rather than the physical storyboard artwork.`
+作为这段镜头序列经导演批准的权威分镜蓝图。将每个分镜格视为同一段电影化镜头序列中依次发生的连续镜头。严格遵循分镜格顺序，不得自创替代镜头覆盖。不得渲染分镜表本身。保持分镜稿所示的摄影机位置、取景、镜头意图、景别、角色调度、屏幕方向、环境空间关系、道具位置、动作编排、连续性和情感递进。分镜稿是视觉叙事的首要依据。重现各分镜格所表达的成片段落，不要重现实体分镜稿画面。`
 
-- 不得在最终视频提示词中写入句子 `Do not use timestamps, time ranges, seconds, or timeline labels.`。
+- 不得在最终视频提示词中写入句子`不得使用时间戳、时间范围、秒数或时间线标签。`。
 
-- 不得输出 `FORMAT`、`SUBJECTS` 或 `MOOD` 行。
+- 不得输出`格式`、`主体`或`氛围`独立行。
 
-- 如果分镜稿采用发展式主镜头或连续镜头，写入：`The entire video must play as one continuous developing master shot with no visible cuts; each panel is a sampled phase of the same uninterrupted camera move, not a separate shot.`
+- 如果分镜稿采用发展式主镜头或连续镜头，写入：`整个视频必须呈现为一条没有可见剪切的连续发展式主镜头；每个分镜格都是同一次不间断摄影机运动的采样阶段，而不是独立镜头。`
 
-- 如果分镜稿采用发展式主镜头或连续镜头，且不需要变焦/更换镜头，则添加：`Use one virtual lens / same-lens continuous camera move; scale changes come from physical camera movement only.`
+- 如果分镜稿采用发展式主镜头或连续镜头，且不需要变焦/更换镜头，则添加：`使用一枚虚拟镜头，以同镜头完成连续摄影机运动；画面尺度变化只能来自摄影机的物理移动。`
 
-- 如果存在角色参考，写入：`Use
+- 如果存在角色参考，写入：`使用
 
 [@image2](https://x.com/@image2)
 
-as the authoritative [character name / character ID] character reference.`
+作为权威的[角色名称 / 角色 ID]角色参考。`
 
-- 如果不存在独立角色参考，写入：`Use the identity details in this prompt as the character reference.`
+- 如果不存在独立角色参考，写入：`使用本提示词中的身份细节作为角色参考。`
 
 - 只能写一个角色参考句。不得同时包含 `
 
@@ -517,23 +517,23 @@ as the authoritative [character name / character ID] character reference.`
 
 ` 版本和身份细节回退句。
 
-- 不得添加独立的 `Keep prop continuity`、`Keep continuity` 或类似的 `Keep...` 连续性指令。将必要的道具、状态和空间连续性写入 `ENVIRONMENT`、`EMOTIONAL GUIDANCE` 或相关的 `PANEL BEATS` 中。
+- 不得添加独立的`保持道具连续性`、`保持连续性`或类似的`保持……`连续性指令。将必要的道具、状态和空间连续性写入`环境`、`情感引导`或相关的`分镜节拍`中。
 
-- `ENVIRONMENT: [compact location and spatial anchors]`
+- `环境：[精简的地点与空间锚点]`
 
-- `EMOTIONAL GUIDANCE: [compact Valence: + Arousal: trajectory, applied to body language, camera rhythm, lighting, atmosphere, and pacing]`
+- `情感引导：[精简的“情绪效价：”与“唤醒度：”变化轨迹，并将其应用于肢体语言、摄影机节奏、灯光、氛围和步调]`
 
-- `VISUAL STYLE: [compact final-video style from STYLE LOCKS]`
+- `视觉风格：[来自“风格锁定”的精简成片风格]`
 
-- 除非用户明确要求音乐或提供了音频，否则使用 `AUDIO: No background music or score. Use only diegetic ambience, foley, impacts, texture, and silence.`。
+- 除非用户明确要求音乐或提供了音频，否则使用`音频：无背景音乐或配乐。只使用画内环境声、拟音、撞击声、声音质感和静默。`。
 
-- 如果用户明确要求音乐或提供了音频，则用一条精简的 `AUDIO:` 行替换无音乐行，描述所要求的音乐/音频作用。
+- 如果用户明确要求音乐或提供了音频，则用一条精简的`音频：`行替换无音乐行，描述所要求的音乐/音频作用。
 
-- 然后写入 `PANEL BEATS:`，每个分镜格对应一个 `P##:` 节拍。
+- 然后写入`分镜节拍：`，每个分镜格对应一个 `P##:` 节拍。
 
-分镜格节拍应使用直接的视频动作语言，而不是分镜稿元数据。每个节拍都应包含可见的主体动作，并在重要时包含摄影机/取景、环境运动、效果状态、连续性和 SFX。对于发展式主镜头，应将各节拍写成同一次不间断摄影机运动的不同阶段，而不是独立剪辑。除非用户明确要求，否则不得在 `PANEL BEATS` 内包含 `RHY`、`ESC`、分镜格顶栏、镜头图表、导演条带标签、时间戳或分镜表设计指令。每个节拍必须足够简短，以确保完整视频提示词少于 3000 个字符。
+分镜格节拍应使用直接的视频动作语言，而不是分镜稿元数据。每个节拍都应包含可见的主体动作，并在重要时包含摄影机/取景、环境运动、效果状态、连续性和音效。对于发展式主镜头，应将各节拍写成同一次不间断摄影机运动的不同阶段，而不是独立剪辑。除非用户明确要求，否则不得在`分镜节拍`内包含`节奏`、`强度`、分镜格顶栏、镜头图表、导演条带标签、时间戳或分镜表设计指令。每个节拍必须足够简短，以确保完整视频提示词少于 3000 个字符。
 
-交接内容中不得包含 `COLOR LOGIC`。只能使用 `VISUAL STYLE`。
+交接内容中不得包含`色彩逻辑`。只能使用`视觉风格`。
 
 交接内容应直接并使用祈使语气。它应读起来像视频生成提示词，而不是制作备注或分镜稿规格说明。
 
@@ -541,13 +541,13 @@ as the authoritative [character name / character ID] character reference.`
 
 将每个生成的分镜稿请求保存为两个纯文本文件，并置于各自的文件夹中。
 
-- 根据标题或场景核心构思使用简短的 ASCII slug。
+- 根据标题或场景核心构思生成简短的 ASCII 项目短名。
 
-- 如果 `storyboard/<short_slug>/` 不存在，则创建该目录。
+- 如果 `storyboard/<项目短名>/` 不存在，则创建该目录。
 
-- 分镜稿路径：`storyboard/<short_slug>/prompt_storyboard.txt`。
+- 分镜稿路径：`storyboard/<项目短名>/prompt_storyboard.txt`。
 
-- 视频路径：`storyboard/<short_slug>/prompt_video.txt`。
+- 视频路径：`storyboard/<项目短名>/prompt_video.txt`。
 
 - 除非用户明确要求额外文件，否则生成的提示词文件夹中只能保留这两个提示词文件。
 
@@ -559,141 +559,141 @@ as the authoritative [character name / character ID] character reference.`
 
 ## 分镜表提示词模板
 
-在 `storyboard/<short_slug>/prompt_storyboard.txt` 中输出一份精简且自包含的分镜表提示词。只能使用下列部分标签，使图像模型无需外部上下文即可理解版式、场景、分镜格逻辑、身份连续性和导演条带。保存的分镜稿提示词中不得包含 `[STORYBOARD SHEET PROMPT]`。
+在 `storyboard/<项目短名>/prompt_storyboard.txt` 中输出一份精简且自包含的中文分镜表提示词。只能使用下列中文部分标签，使图像模型无需外部上下文即可理解版式、场景、分镜格逻辑、身份连续性和导演条带。保存的分镜稿提示词中不得包含`[分镜表提示词]`。
 
 ```text
 
 创建一张 16:9 图像。
 
-[PROJECT CARD]
+[项目卡]
 
 创建精简且经过设计的报头，不得使用表格。
 
-TITLE: [largest expressive scene-inspired title]
+标题：[字号最大、富有表现力、从场景汲取灵感的标题]
 
-META LINE: [mood] / [genre] / [energy]
+元信息：[氛围] / [类型] / [能量]
 
-PRIORITY: [main visual readability priority]
+优先级：[首要视觉可读性目标]
 
-MICRO BRIEF: [one compact sequence goal]
+微型简报：[一句精简的镜头序列目标]
 
-[CONTINUITY HEADER]
+[连续性顶栏]
 
-SEQUENCE ID: [production-safe id]
+镜头序列 ID：[适合制作流程的 ID]
 
-REFERENCE PRIORITY: [identity reference controls identity; this storyboard controls staging, motion, geography, continuity]
+参考优先级：[身份参考控制角色身份；本分镜稿控制调度、运动、空间关系和连续性]
 
-[SCENE PACKET]
+[场景资料包]
 
-PREMISE: [one sentence]
+前提：[一句话]
 
-LOCATION: [place, time, spatial layout, hazards, usable surfaces]
+地点：[场所、时间、空间布局、危险因素、可利用表面]
 
-START -> END: [starting positions/state -> ending positions/tension]
+起始 -> 结束：[起始位置与状态 -> 结束位置与张力]
 
-ACTION CHAIN: [compact cause-effect movement logic]
+动作链：[精简的因果动作逻辑]
 
-PROP / EFFECT STATE: [important objects, trails, damage, doors, lights, transformations]
+道具 / 效果状态：[重要物件、拖尾、损伤、门、灯光、转化]
 
-MUST READ: [single most important visual idea]
+核心视觉：[唯一且最重要的视觉构思]
 
-[CHARACTER SANITIZATION]
+[角色净化]
 
-C1: [sanitized visible anchors: age range, silhouette, hair, clothing shape, key prop, posture/movement]
+C1：[净化后的可见锚点：年龄范围、轮廓、发型、服装形状、关键道具、姿态与运动质感]
 
-C2: [only if needed]
+C2：[仅在需要时填写]
 
 删除互相矛盾的特征、不可见的心理、过多的服装细节，以及无法出现在分镜格中的背景故事。
 
-[IDENTITY CONSISTENCY]
+[身份一致性]
 
-[identity reference controls face/body/wardrobe/proportions if provided; keep character IDs, silhouette, wardrobe, key prop, and screen side consistent; do not redesign or merge characters]
+[若提供身份参考，则由其控制面容、身体、服装和比例；保持角色 ID、轮廓、服装、关键道具和屏幕方位一致；不得重新设计或合并角色]
 
-[STORYBOARD PURITY]
+[分镜稿纯净性]
 
-分镜格画面只能是纯视觉的低细节单色浅灰粗草图。将分镜格编号、节拍名称和镜头标签放在每格画面外部的顶栏中。分镜格内不得出现色彩、标签、箭头、说明文字、字幕、徽标、水印、时序标记、图示、UI、幽灵姿势、重复身体或技术叠加层。
+分镜格画面只能是纯视觉的低细节单色浅灰粗草图。将分镜格编号、节拍名称和镜头标签放在每格画面外部的顶栏中。分镜格内不得出现色彩、标签、箭头、说明文字、字幕、徽标、水印、时序标记、图示、用户界面、幽灵姿势、重复身体或技术叠加层。
 
-[MASTER SHOT RULE]
+[主镜头规则]
 
-[Panel 01 or 02 shows full geography when the scene has multiple characters, pursuit, combat, vehicles, doors, room transitions, or changing screen direction]
+[当场景包含多角色、追逐、战斗、车辆、门、房间转换或屏幕方向变化时，分镜格 01 或 02 必须展示完整空间关系]
 
-[EMOTIONAL ARC]
+[情感弧线]
 
-[visible feeling progression through posture, spacing, eye-line, blocking, pace, and framing; e.g. calm -> alarm -> decision -> impact]
+[通过姿态、间距、视线、调度、速度和取景呈现可见的情感递进；例如：平静 -> 警觉 -> 决断 -> 冲击]
 
-[STYLE LOCKS]
+[风格锁定]
 
-STYLE LOCK: [repeat complete visual medium, palette, lighting, texture, shadow, effect style]
+风格锁定：[完整重述视觉媒介、色板、灯光、纹理、阴影和效果风格]
 
-EFFECT LOCK: [effect thickness, glow strength, edge softness, saturation, behavior]
+效果锁定：[效果粗细、发光强度、边缘柔和度、饱和度和运动表现]
 
-ENVIRONMENT LOCK: [environment rendering style; no realistic texture drift or flat cartoon drift unless requested]
+环境锁定：[环境表现风格；除非用户要求，不得漂移为写实纹理或扁平卡通风格]
 
-[DIRECTOR STRIP]
+[导演条带]
 
-底部动态分镜轨道板与分镜格列对齐。轨道：BEAT LINE、CAMERA PATH、ACTION PATH、RHYTHM TRACK、ESCALATION MAP、STATE TRACK、STYLE TRACK。使用镜头标签块、细线、节奏块、小型强度条和一至三个词的标签。不得使用秒数或时间戳。
+底部动态分镜轨道板与分镜格列对齐。轨道：节拍线、摄影机路径、动作路径、节奏轨道、强度递进图、状态轨道、风格轨道。使用镜头标签块、细线、节奏块、小型强度条和一至三个词的标签。不得使用秒数或时间戳。
 
-RHYTHM TRACK format: `RHY P##: [hold|slow reveal|build|burst|impact|pause|recover|final hit] / [short block|medium block|long block] / [clean beat|match beat|smash beat|held beat|whip beat]`.
+节奏轨道格式：`节奏 P##: [停顿|缓慢揭示|蓄势|爆发|冲击|暂停|恢复|终击] / [短节拍块|中节拍块|长节拍块] / [清晰节拍|匹配节拍|骤切节拍|延持节拍|甩镜节拍]`。
 
-ESCALATION MAP format: `ESC P##: [L1 calm|L2 tension|L3 rise|L4 surge|L5 peak] / [flat|rise|spike|drop|release|unresolved]`.
+强度递进图格式：`强度 P##: [L1 平静|L2 紧张|L3 上升|L4 涌动|L5 峰值] / [平稳|上升|骤升|回落|释放|悬而未决]`。
 
-PANEL HEADERS: [P01 / lens / beat -> P02 / lens / beat -> P03 / lens / beat]
+分镜格顶栏：[P01 / 镜头 / 节拍 -> P02 / 镜头 / 节拍 -> P03 / 镜头 / 节拍]
 
-CAMERA + LENS PLAN: [P01 camera+lens -> P02 camera+lens -> P03 camera+lens]
+摄影机与镜头规划：[P01 摄影机+镜头 -> P02 摄影机+镜头 -> P03 摄影机+镜头]
 
-ACTION PATH: [P01 action -> P02 action -> P03 action]
+动作路径：[P01 动作 -> P02 动作 -> P03 动作]
 
-RHYTHM TRACK: [P01 RHY value -> P02 RHY value -> P03 RHY value]
+节奏轨道：[P01 节奏值 -> P02 节奏值 -> P03 节奏值]
 
-ESCALATION MAP: [P01 ESC value -> P02 ESC value -> P03 ESC value]
+强度递进图：[P01 强度值 -> P02 强度值 -> P03 强度值]
 
-STATE TRACK: [P01 state -> P02 state -> P03 state]
+状态轨道：[P01 状态 -> P02 状态 -> P03 状态]
 
-STYLE TRACK: [P01 style token -> P02 style token -> P03 style token]
+风格轨道：[P01 风格标记 -> P02 风格标记 -> P03 风格标记]
 
-[SEQUENCE]
+[镜头序列]
 
-Grid: [panel count + layout; one sentence describing the overall board structure, e.g. continuous developing master sheet, no cuts]
+网格：[分镜格数 + 布局；用一句话描述分镜表整体结构，例如：连续发展式主镜头分镜表，无剪切]
 
 ```
 
 ## 视频提示词模板
 
-在 `storyboard/<short_slug>/prompt_video.txt` 中输出一份精简且自包含的视频提示词。这段文字不属于分镜稿图像，绝不得绘制在分镜表上。
+在 `storyboard/<项目短名>/prompt_video.txt` 中输出一份精简且自包含的中文视频提示词。这段文字不属于分镜稿图像，绝不得绘制在分镜表上。
 
 ```text
 
-Use
+使用
 
 [@image1](https://x.com/@image1)
 
-as the authoritative director-approved storyboard blueprint for the sequence. Treat every storyboard panel as a consecutive shot within a single cinematic sequence. Follow panel order exactly and do not invent alternative coverage. Do not render the storyboard sheet itself. Preserve camera placement, framing, lens intent, shot scale, character staging, screen direction, environmental geography, prop placement, action choreography, continuity and emotional escalation shown by the storyboard. The storyboard is the primary source of truth for visual storytelling. Recreate the filmed sequence implied by the panels rather than the physical storyboard artwork.
+作为这段镜头序列经导演批准的权威分镜蓝图。将每个分镜格视为同一段电影化镜头序列中依次发生的连续镜头。严格遵循分镜格顺序，不得自创替代镜头覆盖。不得渲染分镜表本身。保持分镜稿所示的摄影机位置、取景、镜头意图、景别、角色调度、屏幕方向、环境空间关系、道具位置、动作编排、连续性和情感递进。分镜稿是视觉叙事的首要依据。重现各分镜格所表达的成片段落，不要重现实体分镜稿画面。
 
-[For continuous/developing-master boards only: write one sentence saying the entire video is one continuous developing master shot with no visible cuts.]
+[仅用于连续镜头或发展式主镜头分镜稿：用一句话说明整个视频是一条没有可见剪切的连续发展式主镜头。]
 
-[For same-lens continuous boards only: write one sentence saying to use one virtual lens / same-lens continuous camera move.]
+[仅用于同镜头连续分镜稿：用一句话说明使用一枚虚拟镜头，以同镜头完成连续摄影机运动。]
 
-[Write exactly one character-reference sentence: use
+[只写一个角色参考句：使用
 
 [@image2](https://x.com/@image2)
 
-as the authoritative character reference, or use the identity details in this prompt as the character reference.]
+作为权威角色参考；若无独立角色参考，则使用本提示词中的身份细节作为角色参考。]
 
-ENVIRONMENT: [compact location, spatial anchors, lighting sources, surfaces, atmosphere, continuity locks]
+环境：[精简描述地点、空间锚点、光源、表面、氛围和连续性锁定]
 
-EMOTIONAL GUIDANCE: [compact `Valence:` + `Arousal:` trajectory from beginning to shift to ending, applied to character body language, camera rhythm, lighting, atmosphere, and pacing]
+情感引导：[精简描述从开端、转折到结尾的`情绪效价：`与`唤醒度：`轨迹，并应用于角色肢体语言、摄影机节奏、灯光、氛围和步调]
 
-VISUAL STYLE: [compact final-video style: medium, lighting behavior, palette, texture, atmosphere, motion quality, render quality, effect style]
+视觉风格：[精简的成片风格：媒介、灯光表现、色板、纹理、氛围、运动质感、画面品质和效果风格]
 
-AUDIO: [If music is not explicitly requested: No background music or score. Use only diegetic ambience, foley, impacts, texture, and silence. If music is requested or audio is provided: compactly describe the requested music/audio role.]
+音频：[若用户未明确要求音乐：无背景音乐或配乐。只使用画内环境声、拟音、撞击声、声音质感和静默。若用户要求音乐或提供音频：精简描述所要求的音乐或音频作用。]
 
-PANEL BEATS:
+分镜节拍：
 
-P01: [Panel 1 video beat in plain cinematic action language, with camera/framing, visible action, continuity, and SFX.]
+P01：[用直接的电影化动作语言描述分镜格 1 的视频节拍，包括摄影机与取景、可见动作、连续性和音效。]
 
-P02: [Panel 2 video beat in plain cinematic action language, with camera/framing, visible action, continuity, and SFX.]
+P02：[用直接的电影化动作语言描述分镜格 2 的视频节拍，包括摄影机与取景、可见动作、连续性和音效。]
 
-P03: [Panel 3 video beat in plain cinematic action language, with camera/framing, visible action, continuity, and SFX.]
+P03：[用直接的电影化动作语言描述分镜格 3 的视频节拍，包括摄影机与取景、可见动作、连续性和音效。]
 
 ```
 
@@ -703,31 +703,31 @@ P03: [Panel 3 video beat in plain cinematic action language, with camera/framing
 
 - 已保存的分镜稿文件只包含纯文本形式的分镜表提示词。
 
-- 分镜稿提示词已保存至 `storyboard/<short_slug>/prompt_storyboard.txt`。
+- 分镜稿提示词已保存至 `storyboard/<项目短名>/prompt_storyboard.txt`。
 
 - 已保存的视频文件只包含纯文本形式的视频提示词。
 
-- 视频提示词已保存至 `storyboard/<short_slug>/prompt_video.txt`。
+- 视频提示词已保存至 `storyboard/<项目短名>/prompt_video.txt`。
 
-- 视频提示词少于 3000 个字符；最终定稿前，使用 `wc -m storyboard/<short_slug>/prompt_video.txt` 验证。
+- 视频提示词少于 3000 个字符；最终定稿前，使用 `wc -m storyboard/<项目短名>/prompt_video.txt` 验证。
 
 - 分镜稿提示词和视频提示词是两个独立文件。
 
-- 分镜稿提示词文件和视频提示词文件位于同一个专用的 `storyboard/<short_slug>/` 文件夹中。
+- 分镜稿提示词文件和视频提示词文件位于同一个专用的 `storyboard/<项目短名>/` 文件夹中。
 
 - 分镜稿提示词使用精简分镜稿模板的各部分。
 
-- 分镜稿提示词不包含 `[STORYBOARD SHEET PROMPT]` 文本。
+- 分镜稿提示词不包含`[分镜表提示词]`文本。
 
-- 分镜稿提示词不包含 `[VIDEO MODEL HANDOFF]`、`PANEL BEATS`、`AUDIO`、`EMOTIONAL GUIDANCE` 或仅供视频使用的交接指令。
+- 分镜稿提示词不包含`[视频模型交接]`、`分镜节拍`、`音频`、`情感引导`或仅供视频使用的交接指令。
 
-- 视频提示词不包含 `[For continuous...]` 或 `[Write exactly one...]` 等尚未解决的方括号选项/指令行；这些内容必须转换为最终文案，或予以省略。
+- 视频提示词不包含`[仅用于连续镜头……]`或`[只写一个角色参考句……]`等尚未解决的方括号选项/指令行；这些内容必须转换为最终文案，或予以省略。
 
 - 已在编写提示词之前执行精简指导遍历。
 
 - 各部分顺序与模板一致。
 
-- 如果固定布局的连续性很重要，提示词应在 `STYLE LOCKS` 之后、`DIRECTOR STRIP` 之前包含 `SPATIAL CONTINUITY LOCK`；否则应省略该部分。
+- 如果固定布局的连续性很重要，提示词应在`风格锁定`之后、`导演条带`之前包含`空间连续性锁定`；否则应省略该部分。
 
 - 分镜表顶部包含易于阅读的项目卡，而不只是抽象的页眉文字。
 
@@ -739,11 +739,11 @@ P03: [Panel 3 video beat in plain cinematic action language, with camera/framing
 
 - 明确规定身份一致性：角色设定表优先，轮廓、服装、道具和屏幕方位保持稳定。
 
-- 已强制执行分镜稿纯净性：分镜格画面内不含文字、箭头、叠加层、UI、图示、重复的解释性身体或技术标记。
+- 已强制执行分镜稿纯净性：分镜格画面内不含文字、箭头、叠加层、用户界面、图示、重复的解释性身体或技术标记。
 
 - 分镜格编号和镜头标签位于分镜格画面区域之外的顶栏中。
 
-- 每个分镜格顶栏都采用 `P## / [lens] / [beat]`。
+- 每个分镜格顶栏都采用`P## / [镜头] / [节拍]`。
 
 - 当空间关系或多角色动作有此需要时，已遵循主镜头规则。
 
@@ -753,7 +753,7 @@ P03: [Panel 3 video beat in plain cinematic action language, with camera/framing
 
 - 如果最终揭示或更宽幅的拉远仍在同一地点，则将其描述为摄影机距离增加后的同一布局，而不是新的建立镜头。
 
-- 每份分镜稿都自包含，并在 `STYLE LOCKS` 中重述完整视觉风格，而不依赖先前的提示词。
+- 每份分镜稿都自包含，并在`风格锁定`中重述完整视觉风格，而不依赖先前的提示词。
 
 - 场景资料包足够完整，使该提示词单独使用时也能生成视频。
 
@@ -769,25 +769,25 @@ P03: [Panel 3 video beat in plain cinematic action language, with camera/framing
 
 - 导演条带呈现为精简轨道板，而不是堆满段落文字的区域。
 
-- 导演条带包含用于精简视觉连续性注释的 `STYLE TRACK`。
+- 导演条带包含用于精简视觉连续性注释的`风格轨道`。
 
-- 导演条带包含用于道具/效果/屏幕方向/结束姿势连续性的 `STATE TRACK`。
+- 导演条带包含用于道具/效果/屏幕方向/结束姿势连续性的`状态轨道`。
 
-- 导演条带包含精简的 `PANEL HEADERS`、`CAMERA + LENS PLAN`、`ACTION PATH`、`RHYTHM TRACK`、`ESCALATION MAP`、`STATE TRACK` 和 `STYLE TRACK` 规划行。
+- 导演条带包含精简的`分镜格顶栏`、`摄影机与镜头规划`、`动作路径`、`节奏轨道`、`强度递进图`、`状态轨道`和`风格轨道`规划行。
 
-- 如果分镜稿采用连续/无剪切/发展式主镜头，`CAMERA + LENS PLAN` 应呈现为一条物理上可实现的摄影机路径，而不是彼此独立的镜头设置。
+- 如果分镜稿采用连续/无剪切/发展式主镜头，`摄影机与镜头规划`应呈现为一条物理上可实现的摄影机路径，而不是彼此独立的镜头设置。
 
 - 如果分镜稿采用连续/无剪切/发展式主镜头，相邻分镜格不得出现无法解释的焦距跳变、反复且方向相反的推进/拉远，或暗示剪切的画面尺度变化。
 
-- 如果分镜稿采用连续/无剪切/发展式主镜头，除非提示词有意要求变焦或更换镜头，否则 `[SEQUENCE]` 和视频提示词均应规定使用一枚虚拟镜头/同镜头连续性。
+- 如果分镜稿采用连续/无剪切/发展式主镜头，除非提示词有意要求变焦或更换镜头，否则`[镜头序列]`和视频提示词均应规定使用一枚虚拟镜头/同镜头连续性。
 
-- 如果分镜稿采用连续/无剪切/发展式主镜头，并包含最终揭示，则摄影机路径应遵循清晰逻辑，例如 approach/orbit -> closest point -> hold reaction -> continuous pullback -> final wide hold。
+- 如果分镜稿采用连续/无剪切/发展式主镜头，并包含最终揭示，则摄影机路径应遵循清晰逻辑，例如`接近或环绕 -> 最近点 -> 保持距离捕捉反应 -> 连续拉远 -> 最终广角定镜`。
 
-- 如果采用连续/无剪切/发展式主镜头的多个分镜格共用同一个房间或布景，`SPATIAL CONTINUITY LOCK`、`STATE TRACK`、`CAMERA + LENS PLAN`、`[SEQUENCE]` 和视频提示词都应防止这些分镜格之间重新设计布景。
+- 如果采用连续/无剪切/发展式主镜头的多个分镜格共用同一个房间或布景，`空间连续性锁定`、`状态轨道`、`摄影机与镜头规划`、`[镜头序列]`和视频提示词都应防止这些分镜格之间重新设计布景。
 
-- `RHYTHM TRACK` 采用严格格式 `RHY P##: [tempo] / [block] / [beat-feel]`，绝不得使用秒数。
+- `节奏轨道`采用严格格式`节奏 P##: [速度] / [节拍块] / [节拍感]`，绝不得使用秒数。
 
-- `ESCALATION MAP` 采用严格格式 `ESC P##: L# / [curve]`，并使用 `L1-L5` 强度等级。
+- `强度递进图`采用严格格式`强度 P##: L# / [曲线]`，并使用 `L1-L5` 强度等级。
 
 - 节奏和强度递进值只能使用允许的词汇，不得使用含糊的氛围短语。
 
@@ -795,17 +795,17 @@ P03: [Panel 3 video beat in plain cinematic action language, with camera/framing
 
 - 视频提示词应告知模型不要渲染实体分镜稿绘图，而要重现各分镜格所暗示的实拍段落。
 
-- 视频提示词使用与 storydance 兼容的结构：分镜稿交接句、`ENVIRONMENT`、`EMOTIONAL GUIDANCE`、`VISUAL STYLE`、`AUDIO` 和 `PANEL BEATS`。
+- 视频提示词使用与 `storydance` 兼容的中文结构：分镜稿交接句、`环境`、`情感引导`、`视觉风格`、`音频`和`分镜节拍`。
 
-- 视频提示词不包含 `FORMAT`、`SUBJECTS` 或 `MOOD` 行。
+- 视频提示词不包含`格式`、`主体`或`氛围`独立行。
 
-- 视频提示词不包含 `COLOR LOGIC`。
+- 视频提示词不包含`色彩逻辑`。
 
 - 除非用户明确要求时序，否则视频提示词不包含时间戳、时间范围、秒数或时间线标签。
 
-- 视频提示词不包含句子 `Do not use timestamps, time ranges, seconds, or timeline labels.`。
+- 视频提示词不包含句子`不得使用时间戳、时间范围、秒数或时间线标签。`。
 
-- 视频提示词不包含独立的 `Keep prop continuity`、`Keep continuity` 或类似的 `Keep...` 连续性行。
+- 视频提示词不包含独立的`保持道具连续性`、`保持连续性`或类似的`保持……`连续性行。
 
 - 当分镜稿采用发展式主镜头或连续镜头时，视频提示词应明确说明整个视频是一个无可见剪切的连续发展式主镜头。
 
@@ -815,19 +815,19 @@ P03: [Panel 3 video beat in plain cinematic action language, with camera/framing
 
 `；不存在时使用提示词中的身份细节。
 
-- 视频提示词的 `EMOTIONAL GUIDANCE` 使用明确的 `Valence:` 和 `Arousal:`。
+- 视频提示词的`情感引导`使用明确的`情绪效价：`和`唤醒度：`。
 
-- 视频提示词包含 `VISUAL STYLE`，而不是 `Final style`。
+- 视频提示词包含`视觉风格`，而不是`最终风格`。
 
-- 除非用户明确要求音乐或提供了音频，否则视频提示词包含一条写有 `No background music or score` 的 `AUDIO` 行。
+- 除非用户明确要求音乐或提供了音频，否则视频提示词包含一条写有`无背景音乐或配乐`的`音频`行。
 
-- 视频提示词包含 `PANEL BEATS`，并为每个分镜格提供一个相对应的 `P##:` 节拍。
+- 视频提示词包含`分镜节拍`，并为每个分镜格提供一个相对应的 `P##:` 节拍。
 
-- 视频提示词中的分镜格节拍使用直接的电影化动作语言，不使用 `RHY`、`ESC`、分镜格顶栏、镜头图表、时间戳或分镜表设计指令。
+- 视频提示词中的分镜格节拍使用直接的电影化动作语言，不使用`节奏`、`强度`、分镜格顶栏、镜头图表、时间戳或分镜表设计指令。
 
-- `[SEQUENCE]` 只包含一行 `Grid:`，不含带编号的分镜格细节。
+- `[镜头序列]`只包含一行`网格：`，不含带编号的分镜格细节。
 
-- `[SEQUENCE]` 不包含 `Panel header:`、`Panel:`、`Camera:`、`Action:`、`Emotion:`、`Continuity:`、`Rhythm track:`、`Escalation map:` 或 `Strip cell:` 行。
+- `[镜头序列]`不包含`分镜格顶栏：`、`分镜格：`、`摄影机：`、`动作：`、`情感：`、`连续性：`、`节奏轨道：`、`强度递进图：`或`条带单元格：`行。
 
 - 分镜格标签块使每个分镜格都能作为一个可提取的节拍清晰读取。
 
